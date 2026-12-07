@@ -36,7 +36,7 @@ variable "common_app_github_repo" {
 
 variable "common_vnet_range" {
   type        = string
-  default     = "10.0.0.0/20"
+  default     = "10.0.0.0/24"
   description = "The CIDR block for the virtual network."
 }
 
@@ -54,7 +54,7 @@ variable "common_subnet_list" {
 
 variable "common_subnet_newbits" {
   type        = number
-  default     = 4
+  default     = 3
   description = "The number of bits to add to the base CIDR prefix for calculating subnet ranges."
 }
 
