@@ -7,7 +7,12 @@ export SQLAZURECONNSTR_DB_CONNECTION_STRING='${db_connection_string}'
 
 # Install all dependencies
 apt update -y
-apt install -y git python3-venv python3-pip python3-dev build-essential libssl-dev libffi-dev python3-setuptools nginx
+apt install -y git software-properties-common build-essential libssl-dev libffi-dev nginx
+
+# Install Python from the deadsnakes PPA (the system python3 is left untouched)
+add-apt-repository -y ppa:deadsnakes/ppa
+apt update -y
+apt install -y python${python_version} python${python_version}-venv python${python_version}-dev
 
 # Install Microsoft ODBC 18
 curl https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc
@@ -23,7 +28,7 @@ chown $vm_user:www-data -R /var/www/app/
 
 # Create Python virtual environment and install dependencies
 cd /var/www/app
-python3 -m venv venv
+python${python_version} -m venv venv
 source venv/bin/activate
 pip install wheel
 pip install -r requirements.txt

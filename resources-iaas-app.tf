@@ -23,6 +23,7 @@ resource "azurerm_linux_virtual_machine" "iaas_app_vm" {
     {
       vm_user              = var.iaas_app_vm_admin,
       app_repo             = var.common_app_github_repo,
+      python_version       = var.common_python_version,
       db_connection_string = local.db_connection_string
     }
   ))

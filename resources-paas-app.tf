@@ -35,7 +35,7 @@ resource "azurerm_linux_web_app" "paas_app_asw" {
     scm_use_main_ip_restriction = false
     use_32_bit_worker           = true
     application_stack {
-      python_version = "3.9"
+      python_version = var.common_python_version
     }
     ip_restriction {
       name       = "DenyAllInternetTraffic"
@@ -79,7 +79,7 @@ resource "azurerm_app_service_source_control" "paas_app_source_control" {
     generate_workflow_file = true
     code_configuration {
       runtime_stack   = "python"
-      runtime_version = "3.9"
+      runtime_version = var.common_python_version
     }
   }
 

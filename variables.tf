@@ -34,6 +34,12 @@ variable "common_app_github_repo" {
   description = "The URL of the GitHub repository containing the application source code."
 }
 
+variable "common_python_version" {
+  type        = string
+  default     = "3.12"
+  description = "The Python version used to run the application on both the VM and the web app."
+}
+
 variable "common_vnet_range" {
   type        = string
   default     = "10.0.0.0/24"
