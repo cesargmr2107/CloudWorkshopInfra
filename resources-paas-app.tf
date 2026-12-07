@@ -8,7 +8,7 @@ resource "azurerm_service_plan" "paas_app_asp" {
   resource_group_name = azurerm_resource_group.paas_app_rg.name
   location            = azurerm_resource_group.paas_app_rg.location
   os_type             = "Linux"
-  sku_name            = "P1v3"
+  sku_name            = "B1"
 }
 
 resource "azurerm_linux_web_app" "paas_app_asw" {
