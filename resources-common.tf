@@ -157,6 +157,11 @@ resource "azurerm_application_gateway" "common_gateway" {
       unhealthy_threshold                       = 1
       path                                      = "/"
       pick_host_name_from_backend_http_settings = true
+
+      # Azure default, declared to avoid a permanent diff in the plan
+      match {
+        status_code = ["200-399"]
+      }
     }
   }
 

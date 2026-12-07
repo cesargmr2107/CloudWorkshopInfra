@@ -52,6 +52,11 @@ resource "azurerm_linux_virtual_machine" "iaas_app_vm" {
     storage_account_uri = null
   }
 
+  # Set by Azure; ignored to avoid a permanent diff in the plan
+  lifecycle {
+    ignore_changes = [vm_agent_platform_updates_enabled]
+  }
+
 }
 
 # VIRTUAL MACHINE ADMIN SECRET FROM KEY VAULT
