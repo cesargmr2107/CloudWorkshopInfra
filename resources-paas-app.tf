@@ -23,6 +23,10 @@ resource "azurerm_linux_web_app" "paas_app_asw" {
 
   https_only = true
 
+  app_settings = {
+    SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
+  }
+
   virtual_network_subnet_id = azurerm_subnet.common_subnets["cw-paas-web-app-int-subnet"].id
 
   site_config {
