@@ -192,6 +192,6 @@ variable "data_db_secret" {
 
 variable "data_db_setup_bacpac_path" {
   type        = string
-  default     = "mssql-setup/db_setup.bacpac"
+  default     = "mssql-setup/db_setup_2026.bacpac"
   description = "The path of the initial setup bacpac file on the Terraform Storage Account for the MSSQL DB."
 }
